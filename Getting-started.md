@@ -1,5 +1,3 @@
-# Getting started
-
 **Gydro** api gateway listens to port **8000** and admin api listens to port **8001**.
 
 Let's create a new api. You need to provide:
