@@ -1,6 +1,6 @@
 **Gydro** api gateway listens to port **8000** and admin api listens to port **8001**.
 
-Let's create a new api. You need to provide:
+Let's create a new api. We need to provide:
 - a name (which will act as a unique identifier)
 - a route for your service (it will be then available at http://localhost:8000/your_route
 - One or multiple backend urls for your services (if multiple backend are specified, Gydro will provide a round-robin load balancing between them).
