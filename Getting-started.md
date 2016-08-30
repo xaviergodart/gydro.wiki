@@ -37,3 +37,19 @@ Now, you may want to limit the access of this consumer. Gydro privides a simple 
 curl -XPATCH "http://localhost:8001/consumers/consumer1/" -d "ratelimit[m]=10"
 ```
 Now, try to call your api more than 10 times in a row. After the limit is reached, it will returns a 403 error.
+
+You may also want to limit access to certain api for some users. You can do this using the simple group system. You put apis and consumers in one or multiple groups. If the consumer as one group in common with the api he's trying to reach, he'll be authorized. If the api has no group, every consumer we be able to request it.
+
+Let's add some groups to our api:
+```
+curl -XPATCH "http://localhost:8001/apis/service1/" -d "groups=g1&groups=g2"
+```
+If we try to reach this api with our usual consumer now, you'll see a 403 error. Let's add our consumer in some groups:
+
+```
+curl -XPATCH "http://localhost:8001/consumers/consumer1/" -d "groups=g2&groups=g3"
+```
+
+Now, we can request our api normally because our consumer is in the "g2" group.
+
+
