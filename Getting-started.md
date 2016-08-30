@@ -30,13 +30,17 @@ Let's try to reach our api again, this time with the api key (you can pass it vi
 ```
 curl -XGET "http://localhost:8000/service1/?apikey=MY_CUSTOM_KEY"
 ```
-
 It works!
+
+## Rate limiter
+
 Now, you may want to limit the access of this consumer. Gydro privides a simple rate limiter that allows you to limit api calls per second (s), minute (m), hour (h) and day (d). Let's add a limit per minute:
 ```
 curl -XPATCH "http://localhost:8001/consumers/consumer1/" -d "ratelimit[m]=10"
 ```
 Now, try to call your api more than 10 times in a row. After the limit is reached, it will returns a 403 error.
+
+## Group based authorization
 
 You may also want to limit access to certain api for some users. You can do this using the simple group system. You put apis and consumers in one or multiple groups. If the consumer as one group in common with the api he's trying to reach, he'll be authorized. If the api has no group, every consumer we be able to request it.
 
