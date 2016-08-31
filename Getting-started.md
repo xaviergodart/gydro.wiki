@@ -42,7 +42,7 @@ Now, try to call your api more than 10 times in a row. After the limit is reache
 
 ## Group based authorization
 
-You may also want to limit access to certain api for some users. You can do this using the simple group system. You put apis and consumers in one or multiple groups. If the consumer as one group in common with the api he's trying to reach, he'll be authorized. If the api has no group, every consumer we be able to request it.
+You may also want to limit access to specific apis for some users. You can do this using the simple group system. You put apis and consumers in one or multiple groups. If the consumer as one group in common with the api he's trying to reach, he'll be authorized. If the api has no group, every consumer we be able to request it.
 
 Let's add some groups to our api:
 ```
